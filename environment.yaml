@@ -1,0 +1,51 @@
+name: auto_mom
+
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.10
+  - pip=23.3
+
+  # PyTorch with CUDA 11.8 (change pytorch-cuda version to match your driver)
+  - pytorch::pytorch>=2.1.0
+  - pytorch::torchaudio>=2.1.0
+  - pytorch::torchvision>=0.16.0
+  - pytorch::pytorch-cuda=11.8
+
+  # System libs that are easier via conda
+  - conda-forge::ffmpeg>=6.0
+  - conda-forge::portaudio>=19.6   # required by sounddevice
+
+  - pip:
+    # Speech
+    - faster-whisper>=0.10.0
+    - pyannote.audio>=3.1.0
+    - silero-vad>=4.0.0
+
+    # Vision
+    - insightface>=0.7.3
+    - mediapipe>=0.10.0
+    - opencv-python>=4.8.0
+    - deep-sort-realtime>=1.3.2
+
+    # Audio capture
+    - sounddevice>=0.4.6
+    - soundfile>=0.12.1
+    - numpy>=1.24.0
+    - scipy>=1.11.0
+
+    # UI and display
+    - streamlit>=1.28.0
+    - rich>=13.6.0
+
+    # Config
+    - pyyaml>=6.0.1
+
+    # Cloud / Hybrid (optional — remove if not needed)
+    - anthropic>=0.20.0
+    - openai>=1.12.0
+    - assemblyai>=0.20.0

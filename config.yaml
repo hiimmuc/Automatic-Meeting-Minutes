@@ -1,0 +1,109 @@
+# Automatic Meeting Minutes Recorder - Configuration
+
+# ─────────────────────────────────────────
+# DEPLOYMENT MODE
+# ─────────────────────────────────────────
+mode: "local"          # "local" | "hybrid"
+
+# ─────────────────────────────────────────
+# HARDWARE
+# ─────────────────────────────────────────
+device: "cuda"         # "cuda" | "cpu"
+mic_device_index: null # null = system default
+camera_index: 0        # webcam index (0 = default)
+
+# ─────────────────────────────────────────
+# LOCAL MODE MODELS
+# ─────────────────────────────────────────
+local:
+  whisper_model: "large-v3"
+  whisper_compute_type: "float16"
+  diarization_model: "pyannote/speaker-diarization-3.1"
+  insightface_model: "buffalo_l"
+  hf_token: ""
+
+# ─────────────────────────────────────────
+# HYBRID MODE
+# ─────────────────────────────────────────
+hybrid:
+  stt_provider: "openai"
+  diarization_provider: "assemblyai"
+  summary_provider: "anthropic"
+  video_always_local: true
+  openai_api_key: ""
+  assemblyai_api_key: ""
+  anthropic_api_key: ""
+
+# ─────────────────────────────────────────
+# AUDIO PIPELINE
+# ─────────────────────────────────────────
+audio:
+  sample_rate: 16000
+  channels: 1
+  chunk_duration_s: 3.0
+  overlap_duration_s: 0.5
+  vad_threshold: 0.5
+  vad_min_silence_ms: 300
+
+# ─────────────────────────────────────────
+# VIDEO PIPELINE
+# ─────────────────────────────────────────
+video:
+  fps_target: 15
+  frame_width: 640
+  frame_height: 480
+  deepsort_max_age: 30
+  deepsort_min_hits: 3
+
+# ─────────────────────────────────────────
+# LIP DETECTION
+# ─────────────────────────────────────────
+lip:
+  mar_threshold: 0.03
+  mar_window_frames: 10
+  active_speaker_frames: 5
+
+# ─────────────────────────────────────────
+# FUSION ENGINE
+# ─────────────────────────────────────────
+fusion:
+  tick_interval_s: 0.1
+  audio_weight: 0.5
+  lip_weight: 0.3
+  face_embed_weight: 0.2
+  voice_similarity_threshold: 0.85
+  face_similarity_threshold: 0.60
+  new_speaker_cooldown_s: 2.0
+
+# ─────────────────────────────────────────
+# OUTPUT
+# ─────────────────────────────────────────
+output:
+  transcript_file: "transcript.json"
+  minutes_file: "meeting_minutes.md"
+  streamlit_port: 8501
+  terminal_refresh_rate: 4
+
+# ─────────────────────────────────────────
+# MINUTES GENERATION
+# ─────────────────────────────────────────
+minutes:
+  provider: "ollama"              # "ollama" | "claude" | "openai"
+  
+  # Ollama (local)
+  ollama:
+    url: "http://localhost:11434"
+    model: "qwen:7b"              # qwen:7b, qwen:14b, mistral, etc.
+    max_tokens: 2000
+    temperature: 0.3
+    chunk_tokens: 3000            # chunk transcript if > this size
+  
+  # Claude (cloud)
+  claude:
+    model: "claude-opus-4.5"
+    max_tokens: 2000
+  
+  # OpenAI (cloud)
+  openai:
+    model: "gpt-4-turbo"
+    max_tokens: 2000
