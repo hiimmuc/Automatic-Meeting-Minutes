@@ -1,34 +1,11 @@
 # Automatic Meeting Minutes Recorder
 
 Records a meeting from one microphone and one webcam, identifies who is speaking,
-produces a live transcript, and generates structured meeting minutes at the end.
+produces a live transcript and generates structured meeting minutes at the end.
 
 The system combines speaker diarization (audio), face tracking (video), and
 lip-sync detection (video) in a fused pipeline. It runs fully locally on an
 NVIDIA GPU or in hybrid mode with cloud speech APIs.
-
----
-
-## Table of Contents
-
-- [Automatic Meeting Minutes Recorder](#automatic-meeting-minutes-recorder)
-  - [Table of Contents](#table-of-contents)
-  - [Requirements](#requirements)
-  - [Setup](#setup)
-  - [Running](#running)
-  - [Web UI](#web-ui)
-  - [Stopping and Exporting](#stopping-and-exporting)
-  - [Project Structure](#project-structure)
-  - [Configuration](#configuration)
-  - [VRAM Usage](#vram-usage)
-  - [Running Tests](#running-tests)
-  - [Deployment Modes](#deployment-modes)
-    - [Local Mode](#local-mode)
-    - [Hybrid Mode](#hybrid-mode)
-  - [Logging](#logging)
-  - [Architecture Overview](#architecture-overview)
-  - [Troubleshooting](#troubleshooting)
-  - [License](#license)
 
 ---
 
@@ -225,7 +202,7 @@ Expected output: 19 tests pass, 2 skipped (torch-dependent tests without torch i
 
 ### Local Mode
 
-Everything runs on-device. No internet required after first model download.
+Everything runs on-device. No internet required after the first model download.
 
 ```yaml
 mode: "local"
@@ -299,59 +276,6 @@ All threads communicate via thread-safe queues.
 
 ---
 
-## Troubleshooting
-
-**CUDA out of memory**
-
-Reduce model size in `config.yaml`:
-
-```yaml
-local:
-  whisper_model: "medium"  # or "small"
-```
-
-**Microphone not detected**
-
-List available audio devices:
-
-```bash
-python -c "import sounddevice as sd; print(sd.query_devices())"
-```
-
-Then set the index in `config.yaml`:
-
-```yaml
-mic_device_index: 2
-```
-
-**Camera not detected**
-
-List available cameras:
-
-```bash
-python -c "import cv2; [print(i, cv2.VideoCapture(i).isOpened()) for i in range(5)]"
-```
-
-Then set the index in `config.yaml`:
-
-```yaml
-camera_index: 1
-```
-
-**pyannote license not accepted**
-
-Visit <https://huggingface.co/pyannote/speaker-diarization-3.1> and accept the license.
-Then set your HF token:
-
-```bash
-export HF_TOKEN=hf_your_token_here
-```
-
----
-
-## License
-
-This project is provided as-is. See the instruction.md file for implementation details.
 
 ## Meeting Minutes Generation
 
